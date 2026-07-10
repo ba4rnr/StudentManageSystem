@@ -3,5 +3,6 @@ package lzw.entity;
 public enum UserType {
     STUDENT,
     TEACHER,
-    ADMIN;
+    ADMIN,
+    NULL;
 }

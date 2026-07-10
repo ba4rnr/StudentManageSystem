@@ -18,4 +18,7 @@ public class Menu {
             请输入你的操作：
             """;
 
+    public String getGreetPage() {
+        return greetPage;
+    }
 }

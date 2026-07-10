@@ -1,37 +1,43 @@
 package lzw.service;
 
 import lzw.data.Repository;
-import lzw.entity.User;
+import lzw.entity.*;
 
 public class StudentService {
 
     Repository repository=new Repository();
 
-    String login(User user){
+    public UserType login(User user){
         String n=user.getUsername();
         String p=user.getPassword();
         for (int i = 0; i < repository.getAdminSize(); i++) {
-            if (n==repository.getAdmin(i).getUsername()){
-                if(p==repository.getAdmin(i).getPassword()){
-                    return "Admin";
+            if (n.equals(repository.getAdmin(i).getUsername())){
+                if(p.equals(repository.getAdmin(i).getPassword())){
+                    return UserType.ADMIN;
                 }
             }
         }
        for (int i = 0; i < repository.getTeacherSize(); i++) {
-            if (n==repository.getTeacher(i).getUsername()){
-                if(p==repository.getTeacher(i).getPassword()){
-                    return "Teacher";
+            if (n.equals(repository.getTeacher(i).getUsername())){
+                if(p.equals(repository.getTeacher(i).getPassword())){
+                    return UserType.TEACHER;
                 }
             }
        }
        for (int i = 0; i < repository.getStudentSize(); i++) {
-           if (n == repository.getStudent(i).getUsername()) {
-               if (p == repository.getStudent(i).getPassword()) {
-                   return "Student";
+           if (n.equals(repository.getStudent(i).getUsername())) {
+               if (p.equals(repository.getStudent(i).getPassword())) {
+                   return UserType.STUDENT;
                }
            }
        }
-        return "null";
+        return UserType.NULL;
     }
+
+    public void addStudent(Student student){repository.addStudent(student);}
+    public void addTeacher(Teacher teacher){repository.addTeacher(teacher);}
+    public void addAdmin(Admin admin){repository.addAdmin(admin);}
+
+
 
 }
