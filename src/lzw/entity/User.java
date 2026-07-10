@@ -5,6 +5,10 @@ public class User {
     private String password;
     private UserType type;
 
+    public User(){
+
+    }
+
     public String getUsername() {
         return username;
     }

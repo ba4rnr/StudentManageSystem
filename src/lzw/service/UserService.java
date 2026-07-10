@@ -3,7 +3,7 @@ package lzw.service;
 import lzw.data.Repository;
 import lzw.entity.*;
 
-public class StudentService {
+public class UserService {
 
     Repository repository=new Repository();
 
@@ -31,13 +31,8 @@ public class StudentService {
                }
            }
        }
-        return UserType.NULL;
+        return UserType.UNKNOWN;
     }
-
-    public void addStudent(Student student){repository.addStudent(student);}
-    public void addTeacher(Teacher teacher){repository.addTeacher(teacher);}
-    public void addAdmin(Admin admin){repository.addAdmin(admin);}
-
 
 
 }

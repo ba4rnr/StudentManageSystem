@@ -1,13 +1,14 @@
 package lzw.menu;
 
 public class Menu {
-    private String greetPage= """
+    private final String greetPage= """
             欢迎使用学生管理系统！
-            请输入用户名：
+            1：登录
+            0：退出
             """;
-    private String passwordPage="请输入密码：";
+    private final String passwordPage="请输入密码：";
 
-    private String adminPage= """
+    private final String adminPage= """
             欢迎，管理员！
             请选择操作：
             1：查找学生
