@@ -7,6 +7,10 @@ public class Student extends User {
     private String gender;
     private String major;
 
+    public Student(String username, String password, UserType type) {
+        super(username, password, type);
+    }
+
     public String getId() {
         return id;
     }

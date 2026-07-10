@@ -2,14 +2,21 @@ package lzw.service;
 
 import lzw.data.Repository;
 import lzw.entity.*;
+import lzw.menu.Menu;
+
+import java.util.Scanner;
 
 public class UserService {
 
     Repository repository=new Repository();
 
-    public UserType login(User user){
-        String n=user.getUsername();
-        String p=user.getPassword();
+    Menu menu=new Menu();
+
+    public UserService(Repository repository) {
+        this.repository = repository;
+    }
+
+    public UserType login(String n,String p){
         for (int i = 0; i < repository.getAdminSize(); i++) {
             if (n.equals(repository.getAdmin(i).getUsername())){
                 if(p.equals(repository.getAdmin(i).getPassword())){

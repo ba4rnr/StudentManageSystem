@@ -2,14 +2,17 @@ package lzw.main;
 
 import lzw.data.Repository;
 import lzw.menu.Menu;
+import lzw.service.AdminService;
 import lzw.service.UserService;
 
 import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
+        Repository repository=new Repository();
         Menu menu=new Menu();
-        UserService userService=new UserService();
+        UserService userService=new UserService(repository);
+        AdminService adminService=new AdminService(repository);
         Scanner sc=new Scanner(System.in);
         while (true){
             System.out.print(menu.getGreetPage());
