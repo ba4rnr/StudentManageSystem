@@ -11,6 +11,10 @@ public class Repository {
     private ArrayList<Teacher> teachers=new ArrayList<>();
     private ArrayList<Admin> admins=new ArrayList<>();
 
+    public Repository(){
+        this.admins.add(new Admin("admin", "123456", lzw.entity.UserType.ADMIN));
+    }
+
     public Student getStudent(int i){
         return this.students.get(i);
     }

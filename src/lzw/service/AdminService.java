@@ -7,7 +7,7 @@ import lzw.entity.Teacher;
 
 public class AdminService{
 
-    Repository repository=new Repository();
+    private final Repository repository;
 
     public AdminService(Repository repository){
         this.repository=repository;

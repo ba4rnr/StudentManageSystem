@@ -2,44 +2,35 @@ package lzw.service;
 
 import lzw.data.Repository;
 import lzw.entity.*;
-import lzw.menu.Menu;
-
-import java.util.Scanner;
 
 public class UserService {
 
-    Repository repository=new Repository();
-
-    Menu menu=new Menu();
+    private final Repository repository;
 
     public UserService(Repository repository) {
         this.repository = repository;
     }
 
-    public UserType login(String n,String p){
+    public UserType login(String username, String password){
         for (int i = 0; i < repository.getAdminSize(); i++) {
-            if (n.equals(repository.getAdmin(i).getUsername())){
-                if(p.equals(repository.getAdmin(i).getPassword())){
-                    return UserType.ADMIN;
-                }
+            if (isSameUser(username, password, repository.getAdmin(i))) {
+                return UserType.ADMIN;
             }
         }
        for (int i = 0; i < repository.getTeacherSize(); i++) {
-            if (n.equals(repository.getTeacher(i).getUsername())){
-                if(p.equals(repository.getTeacher(i).getPassword())){
-                    return UserType.TEACHER;
-                }
+            if (isSameUser(username, password, repository.getTeacher(i))) {
+                return UserType.TEACHER;
             }
        }
        for (int i = 0; i < repository.getStudentSize(); i++) {
-           if (n.equals(repository.getStudent(i).getUsername())) {
-               if (p.equals(repository.getStudent(i).getPassword())) {
-                   return UserType.STUDENT;
-               }
+           if (isSameUser(username, password, repository.getStudent(i))) {
+               return UserType.STUDENT;
            }
        }
         return UserType.UNKNOWN;
     }
 
-
+    private boolean isSameUser(String username, String password, User user) {
+        return username.equals(user.getUsername()) && password.equals(user.getPassword());
+    }
 }
