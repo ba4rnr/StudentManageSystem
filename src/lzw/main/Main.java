@@ -18,6 +18,11 @@ public class Main {
                 case 0:
                     System.out.println("您已退出");
                     return;
+                case 1:
+                    break;
+                default:
+                    System.out.println("输入有误，请重新输入");
+                    break;
             }
         }
     }
