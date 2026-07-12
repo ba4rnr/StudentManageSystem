@@ -57,6 +57,7 @@ public class Menu {
     private final String inputErrorMessage = "输入有误，请重新输入";
     private final String exitMessage = "您已退出";
     private final String loginFailedMessage = "用户名或密码错误，请重新输入";
+    private final String addStudentSuccessMessage = "学生添加成功";
 
     public String getGreetPage() {
         return greetPage;
@@ -104,6 +105,10 @@ public class Menu {
 
     public String getLoginFailedMessage() {
         return loginFailedMessage;
+    }
+
+    public String getAddStudentSuccessMessage() {
+        return addStudentSuccessMessage;
     }
 
     public String getPasswordPage(int i) {

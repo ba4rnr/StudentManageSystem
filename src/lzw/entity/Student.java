@@ -11,6 +11,15 @@ public class Student extends User {
         super(username, password, type);
     }
 
+    public Student(String username, String password, String id, String name, int age, String gender, String major) {
+        super(username, password, UserType.STUDENT);
+        this.id = id;
+        this.name = name;
+        this.age = age;
+        this.gender = gender;
+        this.major = major;
+    }
+
     public String getId() {
         return id;
     }
